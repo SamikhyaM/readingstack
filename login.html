@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>readingstack login</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class = "loginPage">
+    <audio id="loginSFX"><source src="login.mp3" type="audio/mpeg"></audio>
+    <div class="loginGraphics">
+        <img src="images/anteaterLogin.png" class="anteater">
+        <img src="images/antLogin.png" class="antBooks">
+    </div>
+    <div class = "accountBox">
+    <div class="authBox">
+        <h2 class="createAcct">Create an Account</h2>
+        <h4 class="displayText">Psst... what's on your shelf?</h4>
+
+        <form autocomplete="off" class = "signLogform" id="signUpForm">
+            <input
+                type="text"
+                class="enter"
+                id="signUpUsername"
+                placeholder="Enter a username"
+                required
+            >
+
+            <input
+                type="password"
+                class="enter"
+                id="signUpPassword"
+                placeholder="Enter a password"
+                required
+            >
+
+            <button class = "enterBtn" type="submit">Sign Up</button>
+        </form>
+
+        <p class="signInSuccess" id="authMessage"></p>
+    </div>
+    <div class="authBox">
+        <h2 class="logAcct">──── or log in ────</h2>
+
+        <form class = "signLogform" id="loginForm">
+            <input
+                type="text"
+                class="enter"
+                id="loginUsername"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="password"
+                class="enter"
+                id="loginPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button class = "enterBtn" type="submit">Log In</button>
+            <p class="signInSuccess" id="loginMessage"></p>
+        </form>
+        </div>
+
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
