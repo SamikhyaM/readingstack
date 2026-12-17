@@ -385,7 +385,7 @@ loginForm.addEventListener("submit", async function(event) {
         document.getElementById("loginMessage").textContent = "Successfully logged in!";
         console.log("Login successful!");
         
-        window.location.href = "index.html";
+        window.location.href = "shelf.html";
     });
 }
 const logoutBtn = document.getElementById("logoutBtn");
@@ -400,7 +400,7 @@ if (logoutBtn) {
         }
 
         alert("You have logged out!");
-        window.location.href = "title.html";
+        window.location.href = "index.html";
     });
 }
 async function checkSession() {
@@ -445,7 +445,7 @@ async function redirectIfLoggedIn() {
     }
 
     if (data.session) {
-        window.location.replace("index.html");
+        window.location.replace("shelf.html");
     }
 }
 

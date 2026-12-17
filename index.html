@@ -8,138 +8,18 @@
   <link rel="stylesheet" href="styles.css">
 
 </head>
-<body>
-<audio id="click"><source src="click.mp3" type="audio/mpeg"></audio>
-<audio id="delete"><source src="delete.mp3" type="audio/mpeg"></audio>
-<main>
-    <ul class="nav">
-        <li class="mainLogo">readingstack</li>
-        <li class="navOption"><a href="#read">read</a></li>
-        |
-        <li class="navOption"><a href="#toRead">to read</a></li>
-        
-        <button id="logoutBtn">Log Out</button>
-    </ul>
-    <button class="modeToggle" onclick="changeMode()">(• ᴗ •)</button>
-    <div class="mainHolder">
-        <div class="mainShelf" id="mainShelf">
-            <div id="readGroup">
-                <div class="shelfLabel" id="read">completed</div>
-
-                <div class="shelfSection" id="shelf1">
-                    <button id="addBookBtn" onclick="showForm()">+</button>
-                </div>
-            </div>
-            <div id="toReadGroup">
-                <div class="shelfLabel" id="toRead">to read</div>
-                <div class="shelfSection" id="shelf2.1">
-                    <button class="addBtn" id="addToBookBtn" onclick="showToForm()">+</button>
-                </div>
-            </div>
-                        
-            <img src="images/anteaterReading.png" class="anteaterReading">
+<body class="titleBody">
+    <div class="fixTitleBody">
+        <div class="whiteInside">
+            <img class="logo" src="logo.png">
+            <button class="started"onclick="window.location.href='login.html'">Let's Get Started!</button>
         </div>
-        <div class="formBox">
-            <button class = "close" onclick="closeForm()">ㄨ</button>
-            <form id="bookForm">
-                <div class ="bookForm">
-                    <p class="labelTitle">Title: </p>
-                    <input autocomplete="off" id="title" class="labelBox" type="text" placeholder="Book title">
-                </div>  
-                <div class ="bookForm">
-                    <p class="labelTitle">Author: </p>
-                    <input autocomplete="off" id="author" class="labelBox" type="text" placeholder="Author name">
-                </div>  
-                <div class ="bookForm">
-                    <p class="labelTitle">Image: </p>
-                    <input autocomplete="off" id="imageSrc" class="labelBox" type="text" placeholder="Image src">
-                </div>  
-                <div class ="bookForm">
-                    <p class="labelTitle">Rating (1—5): </p>
-                    <input autocomplete="off" id="rating" class="labelBox" type="text" placeholder="Book rating">
-                </div>  
-                <div class ="bookForm">
-                    <p class="labelTitle">Notes: </p>
-                    <textarea autocomplete="off" id="notes" class="labelBox" placeholder="Notes/Review" rows="1"></textarea>
-                </div>  
-                
-                <button class="submitBtn" type="button" onclick="addBook()">Add to Library</button>
-            </form>
-        </div>
-
-
-        <div class="formToReadBox">
-        <button class="close" onclick="closeToForm()">ㄨ</button>
-        <form id="toReadBookForm">
-            <div class="bookForm">
-                <p class="labelTitle">Title:</p>
-                <input autocomplete="off" id="toReadTitle" class="labelBox" type="text" placeholder="Book title">
-            </div>
-
-            <div class="bookForm">
-                <p class="labelTitle">Author:</p>
-                <input autocomplete="off" id="toReadAuthor" class="labelBox" type="text" placeholder="Author name">
-            </div>
-
-            <div class="bookForm">
-                <p class="labelTitle">Image:</p>
-                <input autocomplete="off" id="toReadImageSrc" class="labelBox" type="text" placeholder="Image src">
-            </div>
-
-            <button class="submitBtn" type="button" onclick="addToReadBook()">Add to To Read</button>
-        </form>
-    </div>
-
-
-
-
-
-        <div id="bookDesc">
-            <button class = "close" onclick="closeBookDesc()">ㄨ</button>
-            <h2 class="title" id="descTitle"></h2>
-            <img class="img" id="descImage">
-            <h3 class="name" id="descAuthor"></h3>
-            <h4 class="rating" id="descRating">
-                <img src="images/star.png" class="star">
-                <span id="ratingValue"> </span>
-            </h4>
-            <h2 class="reviewLabel">Review:</h2> <h4 class="notes" id="descNotes"></h4>
-            <button class="edit" onclick="editEntry()">edit book</button>
-            <button class="delete" onclick="deleteEntry()">delete entry</button>
-        </div>
+        <img class="anteaterSleep" src="images/anteaterSleeping.png">
+        <img class="antBorder" src="images/ant.png" >
+        <h3 class="footerText"><b>2026</b> Samikhya Mishra</h3>
     </div>
     
-    <footer>
-        <marquee scrollamount="10"> 
-            <img class = "antFooter" src="images/ant.png"> 
-            <img class = "antFooter" src="images/ant.png">
-        </marquee>
-        <h3 class="footerText index"><b>2026</b> Samikhya Mishra</h3>
-    </footer>
 
-
-    <div class="helpWidget">
-
-    <button class="helpButton">?</button>
-
-    <div class="helpBubble">
-        <h3 class="iconHelp">ⓘ What do I do?</h3>
-        <p class="helpIntro">Glad you asked!</p>
-        <p>1. Hit the + button to add a book to your shelf.</p>
-        <p>2. Fill in the book's details and add a cover image. To add a cover, find an image online, right-click it, select Copy Image Address, and paste the link into the Image URL field.</p>
-        <p>3. Click on any book to see its details.</p>
-        <p>4. Want to change something? Hit Edit to update your book's information.</p>
-        <p>5. Changed your mind? You can delete an entry, too.</p> That's all!
-    </div>
-
-</div>
-    </div>
-
-</div>
-
-
-
-</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
