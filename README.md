@@ -36,8 +36,8 @@ I had so much fun with it that I ended up repeating the process for every page, 
 I wanted to preserve the website's emphasis on usability while still giving it some personality. I spent quite a bit of time brainstorming layouts, colors, and aesthetics to find that balance. I wanted some vibrancy so it wouldn't feel too corporate, so I might have leaned a little too close to "fun and unique"... whoops!
 
 <p align="center">
-  <img src="images/lightmode.png" width="400">
-  <img src="images/darkmode.png" width="400">
+  <img src="images/moodboard1.png" width="400">
+  <img src="images/moodboard2.png" width="400">
 </p>
 
 ## That's great and all, but tell me about the technical stuff!

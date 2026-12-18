@@ -737,3 +737,13 @@ footer{
 .helpWidget:hover .helpBubble {
     display: block;
 }
+.edit{
+    background-color: #a4a256;
+    font-size: 15px;
+    border-radius: 10px;
+    border-width: 0px;
+    color: white;
+    margin-left: 40px;
+    padding: 5px;
+    cursor: pointer;
+}
