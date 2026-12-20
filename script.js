@@ -12,6 +12,7 @@ const shelves = [[]];
 const shelfCapacity = 3;
 const toReadShelves = [[]];
 
+let draggedBookCover = null;
 let editingBook = false;
 let selectedShelfType = null;
 let selectedBook = null;
@@ -82,7 +83,8 @@ if (editingBook) {
             image_url: imageSrc,
             rating: Number(rating),
             notes: notes,
-            status: "read"
+            status: "read",
+            sort_order: document.querySelectorAll("#readGroup .bookCover").length
         })
         .select()
         .single();
@@ -136,6 +138,11 @@ function displayBook(book) {
     const bookCover = new Image(100, 200);
     bookCover.src = book.image_url;
     bookCover.classList.add("bookCover");
+    bookCover.draggable = true;
+    bookCover.dataset.bookId = book.id;
+    bookCover.bookData = book;
+
+    enableBookDragging(bookCover, "read");
 
     currentShelf.appendChild(bookCover);
 
@@ -177,6 +184,11 @@ function displayToReadBook(book) {
     const bookCover = new Image(100, 200);
     bookCover.src = book.image_url;
     bookCover.classList.add("bookCover");
+    bookCover.draggable = true;
+    bookCover.dataset.bookId = book.id;
+    bookCover.bookData = book;
+
+    enableBookDragging(bookCover, "to_read");
 
     currentShelf.appendChild(bookCover);
 
@@ -203,7 +215,141 @@ function displayToReadBook(book) {
 function showToForm() {
     document.querySelector(".formToReadBox").style.display = "block";
 }
+function enableBookDragging(bookCover, status) {
+    bookCover.addEventListener("dragstart", function(event) {
+        draggedBookCover = bookCover;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", bookCover.dataset.bookId);
+        bookCover.classList.add("draggingBook");
+    });
 
+    bookCover.addEventListener("dragend", function() {
+        bookCover.classList.remove("draggingBook");
+        draggedBookCover = null;
+
+        document.querySelectorAll(".bookCover.dragOverBook").forEach(cover => {
+            cover.classList.remove("dragOverBook");
+        });
+    });
+
+    bookCover.addEventListener("dragover", function(event) {
+        if (!draggedBookCover || draggedBookCover === bookCover) return;
+
+        const draggedStatus = draggedBookCover.closest("#readGroup")
+            ? "read"
+            : "to_read";
+
+        if (draggedStatus !== status) return;
+
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "move";
+        bookCover.classList.add("dragOverBook");
+    });
+
+    bookCover.addEventListener("dragleave", function() {
+        bookCover.classList.remove("dragOverBook");
+    });
+
+    bookCover.addEventListener("drop", async function(event) {
+        event.preventDefault();
+        bookCover.classList.remove("dragOverBook");
+
+        if (!draggedBookCover || draggedBookCover === bookCover) return;
+
+        const draggedStatus = draggedBookCover.closest("#readGroup")
+            ? "read"
+            : "to_read";
+
+        if (draggedStatus !== status) return;
+
+        const rect = bookCover.getBoundingClientRect();
+
+        const sameRow = Math.abs(
+            rect.top - draggedBookCover.getBoundingClientRect().top
+        ) < rect.height / 2;
+
+        const placeBefore = sameRow
+            ? event.clientX < rect.left + rect.width / 2
+            : event.clientY < rect.top + rect.height / 2;
+
+        const parent = bookCover.parentElement;
+
+        if (placeBefore) {
+            parent.insertBefore(draggedBookCover, bookCover);
+        } else {
+            parent.insertBefore(draggedBookCover, bookCover.nextSibling);
+        }
+
+        draggedBookCover.classList.remove("draggingBook");
+        draggedBookCover = null;
+
+        rebuildShelfLayout(status);
+        await saveShelfOrder(status);
+    });
+}
+
+function rebuildShelfLayout(status) {
+    const group = document.getElementById(
+        status === "read" ? "readGroup" : "toReadGroup"
+    );
+
+    const shelfArray = status === "read" ? shelves : toReadShelves;
+    const covers = Array.from(group.querySelectorAll(".bookCover"));
+    const shelfElements = Array.from(group.querySelectorAll(".shelfSection"));
+    const firstShelf = shelfElements[0];
+
+    shelfElements.slice(1).forEach(shelf => shelf.remove());
+    firstShelf.querySelectorAll(".bookCover").forEach(cover => cover.remove());
+
+    shelfArray.length = 0;
+    shelfArray.push([]);
+
+    const firstCapacity = 2;
+
+    covers.forEach((cover, index) => {
+        let shelfIndex = index < firstCapacity
+            ? 0
+            : Math.floor((index - firstCapacity) / shelfCapacity) + 1;
+
+        while (shelfArray.length <= shelfIndex) {
+            if (status === "read") {
+                createShelf();
+            } else {
+                createToReadShelf();
+            }
+
+            shelfArray.push([]);
+        }
+
+        const targetShelf = group.querySelectorAll(".shelfSection")[shelfIndex];
+
+        targetShelf.appendChild(cover);
+        shelfArray[shelfIndex].push(cover.bookData);
+    });
+}
+
+async function saveShelfOrder(status) {
+    const group = document.getElementById(
+        status === "read" ? "readGroup" : "toReadGroup"
+    );
+
+    const covers = Array.from(group.querySelectorAll(".bookCover"));
+
+    const updates = covers.map((cover, index) =>
+        supabaseClient
+            .from("books")
+            .update({ sort_order: index })
+            .eq("id", cover.dataset.bookId)
+    );
+
+    const results = await Promise.all(updates);
+
+    const failedUpdate = results.find(result => result.error);
+
+    if (failedUpdate) {
+        console.log("Error saving book order:", failedUpdate.error);
+    }
+}
 
 async function deleteEntry() {
     if (!selectedBook) return;
@@ -307,8 +453,7 @@ async function getBooks() {
     const { data, error } = await supabaseClient
         .from("books")
         .select("*")
-        .order("created_at", { ascending: true });
-
+        .order("sort_order", { ascending: true });
     if (error) {
         console.log(error);
         return;
@@ -474,7 +619,8 @@ async function addToReadBook() {
         title: title,
         author: author,
         image_url: imageSrc,
-        status: "to_read"
+        status: "to_read",
+        sort_order: document.querySelectorAll("#toReadGroup .bookCover").length
     })
     .select()
     .single();
