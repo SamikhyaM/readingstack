@@ -157,6 +157,9 @@ function displayBook(book) {
         document.getElementById("ratingValue").textContent = book.rating + " / 5";
         document.getElementById("descNotes").textContent = book.notes;
         document.getElementById("descImage").src = book.image_url;
+        document.getElementById("descRating").style.display = "block";
+        document.querySelector(".reviewLabel").style.display = "block";
+        document.getElementById("descNotes").style.display = "block";
         const bookPosition = bookCover.getBoundingClientRect();
 
 const desc = document.getElementById("bookDesc");
